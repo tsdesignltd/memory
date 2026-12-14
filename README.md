@@ -4,7 +4,7 @@ Apple Silicon Mac向けの常駐メモリウィジェットです。macOS 13以�
 
 ## ダウンロード
 
-[Memory Lens 1.3をダウンロード（Apple Silicon Mac）](https://github.com/tsdesignltd/memory/releases/download/v1.3.0/Memory-Lens-1.3-arm64.zip)
+[Memory Lens 1.4をダウンロード（Apple Silicon Mac）](https://github.com/tsdesignltd/memory/releases/download/v1.4.0/Memory-Lens-1.4-arm64.zip)
 
 ZIPを展開して `Memory Lens.app` を開きます。
 
@@ -13,7 +13,7 @@ ZIPを展開して `Memory Lens.app` を開きます。
 ソースから入手した場合は、下の手順で最初にアプリをビルドします。
 
 1. `Memory Lens.app` をFinderから開きます。起動すると小窓が開き、メニューバーにメモリチップのアイコンが表示されます。
-2. 起動時は数値だけを表示します。数値欄の右下にある矢印で、メモリバーと過去60秒のグラフを開閉できます。
+2. 起動時は数値と2色の割合バーを表示します。数値欄の右下にある矢印で、バーの下にある過去60秒のグラフと合計使用量を開閉できます。
 3. 小窓はタイトルバーをドラッグして移動できます。閉じたあとはメニューバーの「ウィジェットを表示」で開き直せます。
 4. 小窓の「常に手前に表示」とアプリの終了は、メニューバーアイコンから操作できます。
 

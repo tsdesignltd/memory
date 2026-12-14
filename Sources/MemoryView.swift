@@ -22,7 +22,7 @@ private func gibibytes(_ bytes: UInt64?, decimals: Int = 1) -> String {
 
 struct MemoryView: View {
     static let width: CGFloat = 344
-    static let compactHeight: CGFloat = 126
+    static let compactHeight: CGFloat = 148
     static let expandedHeight: CGFloat = 278
 
     @ObservedObject var model: MemoryModel
@@ -51,12 +51,14 @@ struct MemoryView: View {
                 historyButton
             }
 
+            if capacity > 0 {
+                usageBar
+            }
+
             if model.showsHistory {
                 if capacity > 0 {
-                    usageBar
                     historyChart
                 }
-
                 Text(statusMessage)
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
