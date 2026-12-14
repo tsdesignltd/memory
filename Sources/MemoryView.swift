@@ -3,6 +3,7 @@ import SwiftUI
 final class MemoryModel: ObservableObject {
     let reader = MemoryReader()
     @Published private(set) var history: [MemorySample] = []
+    @Published var showsHistory = false
 
     func refresh() {
         let sample = reader.sample()
@@ -20,20 +21,35 @@ private func gibibytes(_ bytes: UInt64?, decimals: Int = 1) -> String {
 }
 
 struct MemoryView: View {
+    static let width: CGFloat = 344
+    static let compactHeight: CGFloat = 126
+    static let expandedHeight: CGFloat = 278
+
     @ObservedObject var model: MemoryModel
+    let toggleHistory: () -> Void
 
     private var capacity: UInt64 { model.reader.capacity }
     private var latest: MemorySample? { model.history.last }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 15) {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(spacing: 9) {
                 Text("ユニファイドメモリ")
                     .font(.system(size: 15, weight: .semibold))
                 Spacer()
                 Text(capacity > 0 ? "\(gibibytes(capacity, decimals: 0)) GiB RAM" : "RAM容量を取得できません")
                     .font(.system(size: 11, weight: .medium, design: .monospaced))
                     .foregroundStyle(.secondary)
+                Button(action: toggleHistory) {
+                    Image(systemName: model.showsHistory ? "chevron.up" : "chevron.down")
+                        .font(.system(size: 10, weight: .semibold))
+                        .frame(width: 22, height: 22)
+                        .background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 5))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(model.showsHistory ? "グラフを閉じる" : "グラフを開く")
+                .help(model.showsHistory ? "グラフを閉じる" : "グラフを開く")
             }
 
             HStack(spacing: 18) {
@@ -41,19 +57,23 @@ struct MemoryView: View {
                 metric("GPU使用中", value: latest?.gpu, color: gpuColor)
             }
 
-            if capacity > 0 {
-                usageBar
-                historyChart
-            }
+            if model.showsHistory {
+                if capacity > 0 {
+                    usageBar
+                    historyChart
+                }
 
-            Text(statusMessage)
-                .font(.system(size: 10))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+                Text(statusMessage)
+                    .font(.system(size: 10))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 15)
-        .frame(width: 344, height: 268, alignment: .topLeading)
+        .frame(width: Self.width,
+               height: model.showsHistory ? Self.expandedHeight : Self.compactHeight,
+               alignment: .topLeading)
         .background(Color(red: 0.075, green: 0.095, blue: 0.125))
         .preferredColorScheme(.dark)
     }

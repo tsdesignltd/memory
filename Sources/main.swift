@@ -27,8 +27,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func configurePanel() {
-        let view = NSHostingController(rootView: MemoryView(model: model))
-        panel = NSPanel(contentRect: CGRect(x: 0, y: 0, width: 344, height: 268),
+        let view = NSHostingController(rootView: MemoryView(model: model) { [weak self] in
+            self?.toggleHistory()
+        })
+        view.sizingOptions = []
+        panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: MemoryView.width,
+                                            height: MemoryView.compactHeight),
                         styleMask: [.titled, .closable, .nonactivatingPanel],
                         backing: .buffered, defer: false)
         panel.contentViewController = view
@@ -41,6 +45,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             panel.setFrameTopLeftPoint(NSPoint(x: screen.maxX - panel.frame.width - 20, y: screen.maxY - 20))
         }
         panel.setFrameAutosaveName("Memory Lens")
+        resizePanel()
+    }
+
+    private func toggleHistory() {
+        model.showsHistory.toggle()
+        resizePanel()
+    }
+
+    private func resizePanel() {
+        let contentHeight = model.showsHistory ? MemoryView.expandedHeight : MemoryView.compactHeight
+        let desiredFrame = panel.frameRect(forContentRect: NSRect(x: 0, y: 0, width: MemoryView.width,
+                                                                  height: contentHeight))
+        var frame = panel.frame
+        let top = frame.maxY
+        frame.size = desiredFrame.size
+        frame.origin.y = top - frame.height
+
+        if let screen = panel.screen?.visibleFrame {
+            frame.origin.y = max(screen.minY, min(frame.origin.y, screen.maxY - frame.height))
+        }
+        panel.setFrame(frame, display: true)
     }
 
     private func configureMenu() {
