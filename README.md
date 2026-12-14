@@ -4,9 +4,9 @@ macOS 13以降のApple Silicon MacとIntel Macで動作する常駐メモリウ�
 
 ## ダウンロード
 
-[Memory Lens 1.5をダウンロード（Apple Silicon・Intel共通）](https://github.com/tsdesignltd/memory/releases/download/v1.5.0/Memory-Lens-1.5-universal.zip)
+[Memory Lens 1.5をダウンロード（DMG、Apple Silicon・Intel共通）](https://github.com/tsdesignltd/memory/releases/download/v1.5.0/MemoryLens.dmg)
 
-ZIPを展開して `Memory Lens.app` を開きます。
+DMGを開き、`Memory Lens` を「アプリケーション」へドラッグします。同じ名前の旧版がある場合は、旧版を終了してからFinderで「置き換える」を選びます。
 
 この配布版はAppleの公証を受けていません。初回起動時にmacOSの警告が出る場合があります。[Appleの初回起動に関する案内](https://support.apple.com/ja-jp/102445)
 
