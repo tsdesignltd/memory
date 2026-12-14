@@ -4,7 +4,7 @@ Apple Silicon Mac向けの常駐メモリウィジェットです。macOS 13以�
 
 ## ダウンロード
 
-[Memory Lens 1.1をダウンロード（Apple Silicon Mac）](https://github.com/tsdesignltd/memory/releases/download/v1.1.0/Memory-Lens-1.1-arm64.zip)
+[Memory Lens 1.2をダウンロード（Apple Silicon Mac）](https://github.com/tsdesignltd/memory/releases/download/v1.2.0/Memory-Lens-1.2-arm64.zip)
 
 ZIPを展開して `Memory Lens.app` を開きます。
 

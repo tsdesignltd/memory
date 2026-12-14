@@ -7,7 +7,8 @@ intermediates="$(mktemp -d "${TMPDIR:-/tmp}/memory-lens-build.XXXXXXXX")"
 trap 'rm -rf "$intermediates"' EXIT
 
 staged_app="$intermediates/Memory Lens.app"
-mkdir -p "$staged_app/Contents/MacOS"
+mkdir -p "$staged_app/Contents/MacOS" "$staged_app/Contents/Resources"
+cp "$project_dir/Assets/AppIcon.icns" "$staged_app/Contents/Resources/"
 /usr/bin/swiftc -O -target arm64-apple-macosx13.0 \
   -module-cache-path "$intermediates/module-cache" \
   "$project_dir"/Sources/*.swift -o "$staged_app/Contents/MacOS/MemoryLens"
