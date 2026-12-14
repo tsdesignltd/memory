@@ -2,6 +2,12 @@
 
 Apple Silicon Mac向けの常駐メモリウィジェットです。macOS 13以降で動作します。GPU統計の取得可否はmacOSとGPUドライバに依存します。
 
+## ダウンロード
+
+[Memory Lens 1.0をダウンロード（Apple Silicon Mac）](https://github.com/tsdesignltd/memory/releases/download/v1.0.0/Memory-Lens-1.0-arm64.zip)
+
+ZIPを展開して `Memory Lens.app` を開きます。
+
 ## 起動と操作
 
 ソースから入手した場合は、下の手順で最初にアプリをビルドします。
