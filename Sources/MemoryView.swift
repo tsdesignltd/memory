@@ -100,7 +100,7 @@ struct MemoryView: View {
             if latest.gpu == nil { return "GPU統計を取得できません。全体の使用量を表示中。" }
             if latest.general == nil { return "集計差があるため、通常用途の使用量を表示できません。" }
         }
-        return "合計使用量 \(gibibytes(latest.used)) GiB · 1秒ごとに更新"
+        return "合計使用量 \(gibibytes(latest.used)) GB · 1秒ごとに更新"
     }
 
     private func metric(_ title: String, value: UInt64?, color: Color) -> some View {
@@ -114,7 +114,7 @@ struct MemoryView: View {
                     .font(.system(size: 29, weight: .medium, design: .monospaced))
                     .monospacedDigit()
                 if value != nil {
-                    Text("GiB").font(.system(size: 11)).foregroundStyle(.secondary)
+                    Text("GB").font(.system(size: 11)).foregroundStyle(.secondary)
                 }
             }
         }

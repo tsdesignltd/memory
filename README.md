@@ -4,7 +4,7 @@ macOS 13以降のApple Silicon MacとIntel Macで動作する常駐メモリウ�
 
 ## ダウンロード
 
-[Memory Lens 1.5をダウンロード（DMG、Apple Silicon・Intel共通）](https://github.com/tsdesignltd/memory/releases/download/v1.5.0/MemoryLens.dmg)
+[Memory Lens 1.6をダウンロード（DMG、Apple Silicon・Intel共通）](https://github.com/tsdesignltd/memory/releases/download/v1.6.0/MemoryLens.dmg)
 
 DMGを開き、`Memory Lens` を「アプリケーション」へドラッグします。同じ名前の旧版がある場合は、旧版を終了してからFinderで「置き換える」を選びます。
 
@@ -20,6 +20,7 @@ DMGを開き、`Memory Lens` を「アプリケーション」へドラッグし
 4. 小窓の「常に手前に表示」とアプリの終了は、メニューバーアイコンから操作できます。
 
 バー全体が物理RAM容量です。緑は通常用途の推定値、紫はGPU使用中のメモリを示します。折れ線グラフは同じ物理RAM容量を上限に、直近60秒を表示します。値は1秒ごとに更新します。
+表示単位はGBで、数値の換算には従来どおり1,073,741,824バイトを使います。
 
 ## 表示値の算出
 
