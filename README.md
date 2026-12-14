@@ -41,3 +41,13 @@ open "Memory Lens.app"
 ```
 
 `--sample` は物理RAM、合計使用量、通常用途の推定値、GPU使用中の値をバイト単位で1回表示します。起動時の管理者権限や追加ライブラリは不要です。
+
+## 公証済みの配布版を作る
+
+Apple Developer Programのチームで発行した `Developer ID Application` の証明書と秘密鍵をキーチェーンに用意し、`notarytool store-credentials` で公証用のキーチェーンプロファイルを作ります。ビルドしたアプリがある状態で実行します。
+
+```sh
+bash ./notarize.sh 'Developer ID Application: 登録名 (TEAMID)' 'キーチェーンプロファイル名'
+```
+
+スクリプトは署名とAppleの公証を行い、公証チケットを埋め込んだアプリをZIPにまとめて検証します。出力は `Memory-Lens-<version>-universal-notarized.zip` です。[Appleの署名証明書の案内](https://developer.apple.com/help/account/certificates/create-developer-id-certificates/) · [Appleの公証手順](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow/)
