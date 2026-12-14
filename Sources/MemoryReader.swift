@@ -16,6 +16,14 @@ struct MemorySample {
 struct MemoryReader {
     let capacity: UInt64
 
+    var supportsUnifiedGPUMemory: Bool {
+        #if arch(arm64)
+        true
+        #else
+        false
+        #endif
+    }
+
     init() {
         let reportedCapacity = ProcessInfo.processInfo.physicalMemory
         if reportedCapacity > 0 {
@@ -36,7 +44,7 @@ struct MemoryReader {
     }
 
     func sample() -> MemorySample {
-        MemorySample(used: usedMemory(), gpu: gpuMemory())
+        MemorySample(used: usedMemory(), gpu: supportsUnifiedGPUMemory ? gpuMemory() : nil)
     }
 
     private func usedMemory() -> UInt64? {

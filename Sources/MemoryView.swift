@@ -30,11 +30,12 @@ struct MemoryView: View {
 
     private var capacity: UInt64 { model.reader.capacity }
     private var latest: MemorySample? { model.history.last }
+    private var hasUnifiedGPUMemory: Bool { model.reader.supportsUnifiedGPUMemory }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 15) {
             HStack(spacing: 9) {
-                Text("ユニファイドメモリ")
+                Text(hasUnifiedGPUMemory ? "ユニファイドメモリ" : "システムメモリ")
                     .font(.system(size: 15, weight: .semibold))
                 Spacer()
                 Text(capacity > 0 ? "\(gibibytes(capacity, decimals: 0)) GB RAM" : "RAM容量を取得できません")
@@ -44,8 +45,12 @@ struct MemoryView: View {
             .frame(minHeight: 22)
 
             HStack(spacing: 18) {
-                metric("通常用途", value: latest?.general, color: generalColor)
-                metric("GPU使用中", value: latest?.gpu, color: gpuColor)
+                if hasUnifiedGPUMemory {
+                    metric("通常用途", value: latest?.general, color: generalColor)
+                    metric("GPU使用中", value: latest?.gpu, color: gpuColor)
+                } else {
+                    metric("使用中", value: latest?.used, color: generalColor)
+                }
             }
             .overlay(alignment: .bottomTrailing) {
                 historyButton
@@ -91,8 +96,10 @@ struct MemoryView: View {
     private var statusMessage: String {
         guard let latest else { return "メモリ統計を取得中…" }
         if latest.used == nil { return "システムのメモリ統計を取得できません。" }
-        if latest.gpu == nil { return "GPU統計を取得できません。全体の使用量を表示中。" }
-        if latest.general == nil { return "集計差があるため、通常用途の使用量を表示できません。" }
+        if hasUnifiedGPUMemory {
+            if latest.gpu == nil { return "GPU統計を取得できません。全体の使用量を表示中。" }
+            if latest.general == nil { return "集計差があるため、通常用途の使用量を表示できません。" }
+        }
         return "合計使用量 \(gibibytes(latest.used)) GiB · 1秒ごとに更新"
     }
 
@@ -120,7 +127,7 @@ struct MemoryView: View {
             let segments: [(UInt64, Color)] = if let general = latest?.general, let gpu = latest?.gpu {
                 [(general, generalColor), (gpu, gpuColor)]
             } else if let used = latest?.used {
-                [(used, .gray)]
+                [(used, hasUnifiedGPUMemory ? .gray : generalColor)]
             } else {
                 []
             }
@@ -138,7 +145,8 @@ struct MemoryView: View {
         }
         .frame(height: 7)
         .accessibilityHidden(true)
-        .help("バー全体が物理メモリ容量。色は使用中の推定内訳を示します。")
+        .help(hasUnifiedGPUMemory ? "バー全体が物理メモリ容量。色は使用中の推定内訳を示します。" :
+                "バー全体が物理メモリ容量。緑は使用中のメモリを示します。")
     }
 
     private var historyChart: some View {
@@ -154,7 +162,7 @@ struct MemoryView: View {
                     context.stroke(grid, with: .color(.white.opacity(0.13)), lineWidth: 1)
 
                     if latest?.general == nil {
-                        drawSeries(context, size: size, value: \.used, color: .gray)
+                        drawSeries(context, size: size, value: \.used, color: hasUnifiedGPUMemory ? .gray : generalColor)
                     }
                     drawSeries(context, size: size, value: \.general, color: generalColor)
                     drawSeries(context, size: size, value: \.gpu, color: gpuColor)

@@ -128,7 +128,7 @@ if CommandLine.arguments.contains("--sample") {
     print("used_bytes=\(describe(sample.used))")
     print("general_estimate_bytes=\(describe(sample.general))")
     print("gpu_in_use_bytes=\(describe(sample.gpu))")
-    exit(reader.capacity > 0 && sample.used != nil && sample.gpu != nil ? 0 : 1)
+    exit(reader.capacity > 0 && sample.used != nil ? 0 : 1)
 }
 
 let application = NSApplication.shared
