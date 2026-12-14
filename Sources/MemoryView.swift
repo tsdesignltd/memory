@@ -37,24 +37,18 @@ struct MemoryView: View {
                 Text("ユニファイドメモリ")
                     .font(.system(size: 15, weight: .semibold))
                 Spacer()
-                Text(capacity > 0 ? "\(gibibytes(capacity, decimals: 0)) GiB RAM" : "RAM容量を取得できません")
+                Text(capacity > 0 ? "\(gibibytes(capacity, decimals: 0)) GB RAM" : "RAM容量を取得できません")
                     .font(.system(size: 11, weight: .medium, design: .monospaced))
                     .foregroundStyle(.secondary)
-                Button(action: toggleHistory) {
-                    Image(systemName: model.showsHistory ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 10, weight: .semibold))
-                        .frame(width: 22, height: 22)
-                        .background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 5))
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(model.showsHistory ? "グラフを閉じる" : "グラフを開く")
-                .help(model.showsHistory ? "グラフを閉じる" : "グラフを開く")
             }
+            .frame(minHeight: 22)
 
             HStack(spacing: 18) {
-                metric("通常用途（推定）", value: latest?.general, color: generalColor)
+                metric("通常用途", value: latest?.general, color: generalColor)
                 metric("GPU使用中", value: latest?.gpu, color: gpuColor)
+            }
+            .overlay(alignment: .bottomTrailing) {
+                historyButton
             }
 
             if model.showsHistory {
@@ -78,11 +72,25 @@ struct MemoryView: View {
         .preferredColorScheme(.dark)
     }
 
+    private var historyButton: some View {
+        let title = model.showsHistory ? "グラフを閉じる" : "グラフを開く"
+        return Button(action: toggleHistory) {
+            Image(systemName: model.showsHistory ? "chevron.up" : "chevron.down")
+                .font(.system(size: 10, weight: .semibold))
+                .frame(width: 24, height: 24)
+                .background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 5))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .help(title)
+    }
+
     private var statusMessage: String {
         guard let latest else { return "メモリ統計を取得中…" }
         if latest.used == nil { return "システムのメモリ統計を取得できません。" }
         if latest.gpu == nil { return "GPU統計を取得できません。全体の使用量を表示中。" }
-        if latest.general == nil { return "集計差があるため、通常用途の推定値は表示できません。" }
+        if latest.general == nil { return "集計差があるため、通常用途の使用量を表示できません。" }
         return "合計使用量 \(gibibytes(latest.used)) GiB · 1秒ごとに更新"
     }
 
